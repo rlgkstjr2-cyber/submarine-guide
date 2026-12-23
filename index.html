@@ -6,38 +6,35 @@
 <title>서브마린 동백점 학부모 안내</title>
 <style>
   /*
-    Look exploration (off the phone):
-    1. Clear indoor swimming pool deck with cerulean water & white lane markers
-    2. Coach's waterproof acrylic clipboard with snap-tab checklist cards
-    3. Bright kids' swim-club sticker welcome booklet
-    Chosen: Clear indoor pool deck — bright water-blue ground (#E8F5FC),
-    crisp white swim-lane cards, deep pool-ink text (#0B314A), energetic
-    pool-tile blue (#0B7EB5) primary actions, and sunny amber (#F59E0B) badge.
-    Warm, reassuring, and unmistakably a children's swimming club.
+    Hybrid Design (#1 Luxury Navy & Gold + #2 Toss Minimal Readability):
+    - Top header: Deep ocean navy (#0B253A) with subtle water ripple light & refined champagne gold (#C8A262) accents
+    - Body & interaction cards: Pure white (#FFFFFF) and soft cool gray (#F4F6F9) surfaces,
+      crisp charcoal ink (#191F28), generous Toss-style spacing, keep-all Korean line breaks.
+    Maximum readability for parents while feeling trustworthy and upscale.
   */
 
   :root {
-    --ground: #E8F5FC;
-    --ground-deep: #D5ECFA;
+    --navy: #0B253A;
+    --navy-mid: #123654;
+    --gold: #C8A262;
+    --gold-soft: #FBF5E8;
+    --gold-ink: #825F21;
+    --bg: #F4F6F9;
     --surface: #FFFFFF;
-    --surface-soft: #F3FAFE;
-    --ink: #0B314A;
-    --ink-muted: #42647B;
-    --primary: #0B7EB5;
-    --primary-dark: #07608C;
-    --primary-soft: #DFF1FB;
-    --sun: #F59E0B;
-    --sun-soft: #FEF4DF;
-    --danger: #C23A3A;
-    --danger-soft: #FDECEC;
+    --surface-sub: #F7F8FA;
+    --ink: #191F28;
+    --ink-sub: #4E5968;
+    --ink-muted: #6B7684;
+    --line: #E5E8EB;
+    --line-strong: #D1D6DB;
+    --danger: #D14343;
+    --danger-bg: #FEF1F1;
     --ok: #137A55;
-    --ok-soft: #E5F6EE;
-    --border: #CBE2F0;
-    --radius: 18px;
-    --radius-sm: 12px;
-    --shadow: 0 8px 24px rgba(11, 49, 74, 0.08);
-    --font-display: 'Jua', 'Pretendard', system-ui, sans-serif;
-    --font-body: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --ok-bg: #EAF8F1;
+    --radius: 20px;
+    --radius-sm: 14px;
+    --shadow: 0 2px 12px rgba(11, 37, 58, 0.05);
+    --font: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
   }
 
   * {
@@ -49,111 +46,117 @@
     margin: 0;
     padding: 0;
     min-height: 100%;
-    background: var(--ground);
+    background: var(--bg);
     color: var(--ink);
-    font-family: var(--font-body);
+    font-family: var(--font);
     font-size: 16px;
     line-height: 1.55;
+    word-break: keep-all;
     overflow-x: hidden;
   }
 
   body {
-    background-image:
-      linear-gradient(180deg, rgba(11, 126, 181, 0.10) 0%, rgba(232, 245, 252, 0) 240px),
-      repeating-linear-gradient(
-        90deg,
-        transparent 0,
-        transparent 88px,
-        rgba(255, 255, 255, 0.35) 88px,
-        rgba(255, 255, 255, 0.35) 90px
-      );
     padding-bottom: calc(96px + env(safe-area-inset-bottom));
   }
 
-  .app {
-    width: 100%;
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 14px 16px 24px;
+  /* Deep navy hero top band (#1) */
+  .hero {
+    background:
+      radial-gradient(120% 90% at 85% 0%, rgba(200, 162, 98, 0.14) 0%, rgba(200, 162, 98, 0) 55%),
+      radial-gradient(100% 100% at 10% 100%, rgba(56, 130, 178, 0.22) 0%, rgba(11, 37, 58, 0) 60%),
+      linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%);
+    color: #FFFFFF;
+    padding: calc(14px + env(safe-area-inset-top)) 18px 22px;
+    border-bottom: 2px solid var(--gold);
   }
 
-  /* Header & lane progress */
+  .hero-inner {
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
   .topbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    margin-bottom: 12px;
+    margin-bottom: 16px;
   }
 
   .brand {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
     min-width: 0;
   }
 
-  .brand-mark {
-    width: 36px;
-    height: 36px;
-    border-radius: 12px;
-    background: var(--primary);
-    color: #fff;
+  .brand-emblem {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1px solid rgba(200, 162, 98, 0.55);
+    background: rgba(200, 162, 98, 0.12);
+    color: var(--gold);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    box-shadow: 0 4px 10px rgba(11, 126, 181, 0.25);
   }
 
-  .brand-name {
-    font-family: var(--font-display);
-    font-size: 18px;
-    color: var(--ink);
+  .brand-text {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   .guide-open-btn {
-    min-height: 44px;
-    padding: 0 14px;
+    min-height: 38px;
+    padding: 0 13px;
     border-radius: 999px;
-    border: 1.5px solid var(--primary);
-    background: var(--surface);
-    color: var(--primary-dark);
-    font-family: var(--font-body);
-    font-size: 14px;
-    font-weight: 700;
+    border: 1px solid rgba(200, 162, 98, 0.65);
+    background: rgba(255, 255, 255, 0.08);
+    color: #F4E6CA;
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
     flex-shrink: 0;
-    transition: transform 0.12s ease, background 0.12s ease;
   }
 
   .guide-open-btn:active {
-    transform: scale(0.96);
-    background: var(--primary-soft);
+    background: rgba(200, 162, 98, 0.22);
   }
 
-  .progress-wrap {
-    margin-bottom: 14px;
-  }
-
-  .progress-meta {
+  .hero-title-row {
     display: flex;
+    align-items: baseline;
     justify-content: space-between;
-    align-items: center;
-    font-size: 13px;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .hero-title {
+    margin: 0;
+    font-size: 21px;
     font-weight: 700;
-    color: var(--ink-muted);
-    margin-bottom: 6px;
+    letter-spacing: -0.03em;
+    color: #FFFFFF;
+  }
+
+  .hero-step {
+    font-size: 13px;
+    font-weight: 600;
+    color: #E2C999;
+    white-space: nowrap;
   }
 
   .progress-track {
-    height: 8px;
+    height: 4px;
     border-radius: 999px;
-    background: rgba(11, 49, 74, 0.10);
+    background: rgba(255, 255, 255, 0.16);
     overflow: hidden;
   }
 
@@ -161,7 +164,7 @@
     height: 100%;
     width: 16.6%;
     border-radius: 999px;
-    background: linear-gradient(90deg, var(--primary) 0%, #2AA9DF 100%);
+    background: linear-gradient(90deg, #C8A262 0%, #EAD4A6 100%);
     transition: width 0.28s ease;
   }
 
@@ -169,19 +172,23 @@
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 10px;
+    margin-top: 12px;
+  }
+
+  .crumb-row:empty {
+    display: none;
   }
 
   .crumb-btn {
-    min-height: 36px;
-    padding: 0 12px;
+    min-height: 32px;
+    padding: 0 11px;
     border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 13px;
-    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+    font-family: var(--font);
+    font-size: 12.5px;
+    font-weight: 600;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -189,18 +196,21 @@
   }
 
   .crumb-btn span {
-    color: var(--primary);
-    font-weight: 600;
+    color: #E2C999;
+    font-weight: 500;
   }
 
-  .crumb-btn:active {
-    transform: scale(0.97);
+  /* Main Toss-clean body (#2) */
+  .app {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 18px 16px 24px;
   }
 
-  /* Main card */
   .screen {
     display: none;
-    animation: fadeUp 0.2s ease;
+    animation: fadeUp 0.18s ease;
   }
 
   .screen.active {
@@ -208,186 +218,229 @@
   }
 
   @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(6px); }
+    from { opacity: 0; transform: translateY(5px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
   .card {
     background: var(--surface);
     border-radius: var(--radius);
-    padding: 22px 20px;
+    padding: 24px 20px;
     box-shadow: var(--shadow);
-    border: 1px solid rgba(203, 226, 240, 0.9);
+    border: 1px solid var(--line);
   }
 
-  .step-kicker {
+  .kicker {
     display: inline-block;
     padding: 4px 10px;
-    border-radius: 999px;
-    background: var(--primary-soft);
-    color: var(--primary-dark);
-    font-size: 13px;
+    border-radius: 8px;
+    background: var(--gold-soft);
+    color: var(--gold-ink);
+    font-size: 12.5px;
     font-weight: 700;
     margin-bottom: 10px;
   }
 
-  .step-kicker.sun {
-    background: var(--sun-soft);
-    color: #9A5B00;
+  .kicker.navy {
+    background: #EDF2F6;
+    color: var(--navy);
   }
 
-  h1.title {
-    font-family: var(--font-display);
-    font-size: 30px;
-    line-height: 1.25;
-    margin: 0 0 10px;
-    color: var(--ink);
-    font-weight: 400;
-  }
-
-  h2.title {
-    font-family: var(--font-display);
-    font-size: 25px;
-    line-height: 1.3;
+  h1.title, h2.title {
     margin: 0 0 8px;
+    font-size: 24px;
+    line-height: 1.35;
+    font-weight: 700;
+    letter-spacing: -0.03em;
     color: var(--ink);
-    font-weight: 400;
   }
 
   .lead {
-    margin: 0 0 18px;
-    color: var(--ink-muted);
+    margin: 0 0 22px;
     font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink-sub);
   }
 
-  /* Big choice tiles */
-  .choice-grid {
-    display: grid;
-    grid-template-columns: 1fr;
+  /* Crisp Toss-style choice rows */
+  .choice-list {
+    display: flex;
+    flex-direction: column;
     gap: 12px;
-  }
-
-  @media (min-width: 560px) {
-    .choice-grid.two {
-      grid-template-columns: 1fr 1fr;
-    }
   }
 
   .choice-tile {
     width: 100%;
     text-align: left;
-    min-height: 82px;
+    min-height: 78px;
     padding: 16px 18px;
     border-radius: 16px;
-    border: 2px solid var(--border);
-    background: var(--surface-soft);
+    border: 1.5px solid var(--line);
+    background: var(--surface-sub);
     color: var(--ink);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    font-family: var(--font-body);
-    transition: border-color 0.14s ease, background 0.14s ease, transform 0.12s ease;
+    gap: 14px;
+    font-family: var(--font);
+    transition: background 0.12s ease, border-color 0.12s ease, transform 0.1s ease;
   }
 
   .choice-tile:hover {
-    border-color: var(--primary);
     background: #FFFFFF;
+    border-color: var(--navy);
   }
 
   .choice-tile:active {
-    transform: scale(0.98);
-    border-color: var(--primary);
-    background: var(--primary-soft);
+    transform: scale(0.985);
+    background: #EEF2F6;
+    border-color: var(--navy);
+  }
+
+  .choice-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .choice-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
   }
 
   .choice-title {
-    font-family: var(--font-display);
-    font-size: 21px;
+    font-size: 17.5px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     color: var(--ink);
     margin-bottom: 2px;
   }
 
   .choice-desc {
-    font-size: 14px;
+    font-size: 13.5px;
     color: var(--ink-muted);
-    line-height: 1.4;
+    line-height: 1.45;
+  }
+
+  .choice-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 7px;
+    padding: 3px 9px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .choice-badge.master {
+    background: #EDF2F6;
+    color: var(--navy);
+  }
+
+  .choice-badge.sprint {
+    background: var(--gold-soft);
+    color: var(--gold-ink);
   }
 
   .choice-arrow {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: var(--primary-soft);
-    color: var(--primary-dark);
+    color: #8B95A1;
+    font-size: 20px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .meta-line {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
     display: flex;
     align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    font-weight: 800;
-    font-size: 16px;
-  }
-
-  .time-note {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 14px;
+    justify-content: space-between;
+    gap: 8px;
     font-size: 13px;
-    font-weight: 600;
     color: var(--ink-muted);
+    flex-wrap: wrap;
   }
 
-  /* Coach message box */
-  .coach-letter {
-    background: var(--surface-soft);
-    border: 1.5px solid var(--border);
+  .meta-line a {
+    color: var(--navy);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  /* Coach greeting box */
+  .coach-box {
+    background: var(--surface-sub);
+    border: 1px solid var(--line);
     border-radius: 16px;
     padding: 18px;
-    margin-bottom: 16px;
+    margin-bottom: 8px;
+  }
+
+  .coach-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
   }
 
   .coach-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 800;
-    font-size: 14px;
-    color: var(--primary-dark);
-    margin-bottom: 10px;
-  }
-
-  .coach-avatar {
-    width: 32px;
-    height: 32px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    background: var(--primary);
-    color: #fff;
-    display: inline-flex;
+    background: var(--navy);
+    color: var(--gold);
+    border: 1.5px solid var(--gold);
+    display: flex;
     align-items: center;
     justify-content: center;
-    font-family: var(--font-display);
-    font-size: 16px;
+    font-weight: 700;
+    font-size: 15px;
+    flex-shrink: 0;
   }
 
-  .coach-letter p {
-    margin: 0 0 10px;
-    font-size: 15.5px;
-    line-height: 1.65;
+  .coach-name {
+    font-size: 15px;
+    font-weight: 700;
     color: var(--ink);
   }
 
-  .coach-letter p:last-child {
+  .coach-role {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  .coach-box p {
+    margin: 0 0 10px;
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--ink);
+  }
+
+  .coach-box p:last-child {
     margin-bottom: 0;
   }
 
-  /* Notice sections */
+  /* Notice list */
   .toc {
     display: flex;
     gap: 6px;
     overflow-x: auto;
-    padding-bottom: 6px;
+    padding-bottom: 8px;
     margin: 0 0 14px;
     min-width: 0;
     -webkit-overflow-scrolling: touch;
@@ -398,43 +451,44 @@
   }
 
   .toc-btn {
-    min-height: 38px;
-    padding: 0 13px;
+    min-height: 36px;
+    padding: 0 12px;
     border-radius: 999px;
-    border: 1.5px solid var(--border);
-    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    background: #FFFFFF;
     color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 13.5px;
-    font-weight: 700;
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 600;
     white-space: nowrap;
     cursor: pointer;
     flex-shrink: 0;
   }
 
   .toc-btn:active {
-    background: var(--primary-soft);
-    border-color: var(--primary);
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
   }
 
   .notice-list {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
   }
 
   .notice-item {
-    border: 1px solid var(--border);
+    border: 1px solid var(--line);
     border-radius: 14px;
-    padding: 15px 16px;
-    background: var(--surface-soft);
-    scroll-margin-top: 16px;
+    padding: 16px;
+    background: var(--surface-sub);
+    scroll-margin-top: 14px;
   }
 
   .notice-item h3 {
     margin: 0 0 8px;
-    font-size: 17px;
-    font-weight: 800;
+    font-size: 16px;
+    font-weight: 700;
     color: var(--ink);
     display: flex;
     align-items: center;
@@ -442,13 +496,13 @@
   }
 
   .num {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: var(--primary);
-    color: #fff;
-    font-size: 13px;
-    font-weight: 800;
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    background: var(--navy);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -456,10 +510,10 @@
   }
 
   .notice-item p {
-    margin: 0 0 8px;
+    margin: 0 0 7px;
     font-size: 14.5px;
-    color: var(--ink);
-    line-height: 1.6;
+    line-height: 1.62;
+    color: #2B3440;
   }
 
   .notice-item p:last-child {
@@ -475,12 +529,11 @@
     display: inline-block;
     padding: 2px 7px;
     border-radius: 6px;
-    background: var(--sun-soft);
-    color: #9A5B00;
-    font-size: 12.5px;
+    background: var(--gold-soft);
+    color: var(--gold-ink);
+    font-size: 12px;
     font-weight: 700;
     margin-left: 4px;
-    vertical-align: middle;
   }
 
   .tel-row {
@@ -493,8 +546,8 @@
   .tel-btn {
     min-height: 46px;
     border-radius: 12px;
-    background: var(--primary);
-    color: #fff;
+    background: var(--navy);
+    color: #FFFFFF;
     text-decoration: none;
     display: flex;
     flex-direction: column;
@@ -507,27 +560,19 @@
 
   .tel-btn small {
     font-size: 11px;
-    opacity: 0.9;
+    color: #E2C999;
     font-weight: 600;
-  }
-
-  .tel-btn:active {
-    background: var(--primary-dark);
   }
 
   /* Form controls */
   .field {
-    margin-bottom: 18px;
-  }
-
-  .field:last-of-type {
-    margin-bottom: 8px;
+    margin-bottom: 20px;
   }
 
   .field label.flabel {
     display: block;
     font-size: 15.5px;
-    font-weight: 800;
+    font-weight: 700;
     color: var(--ink);
     margin-bottom: 3px;
   }
@@ -548,26 +593,26 @@
     width: 100%;
     min-height: 48px;
     padding: 12px 14px;
-    border-radius: var(--radius-sm);
-    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    border: 1.5px solid var(--line-strong);
     background: #FFFFFF;
     color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 16px;
+    font-family: var(--font);
+    font-size: 15.5px;
     line-height: 1.45;
     outline: none;
     transition: border-color 0.14s ease, box-shadow 0.14s ease;
   }
 
   textarea {
-    min-height: 88px;
+    min-height: 92px;
     resize: vertical;
   }
 
   input[type="text"]:focus,
   textarea:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(11, 126, 181, 0.16);
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(11, 37, 58, 0.10);
   }
 
   .chip-group {
@@ -581,24 +626,24 @@
     min-height: 44px;
     padding: 0 14px;
     border-radius: 12px;
-    border: 1.5px solid var(--border);
-    background: var(--surface-soft);
+    border: 1.5px solid var(--line-strong);
+    background: #FFFFFF;
     color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 14.5px;
+    font-family: var(--font);
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
     transition: all 0.12s ease;
   }
 
-  .chip .check-dot {
+  .chip .dot {
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    border: 1.5px solid var(--ink-muted);
+    border: 1.5px solid #B0B8C1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -608,16 +653,16 @@
   }
 
   .chip[aria-pressed="true"] {
-    border-color: var(--primary);
-    background: var(--primary-soft);
-    color: var(--primary-dark);
-    font-weight: 800;
+    border-color: var(--navy);
+    background: #EDF2F6;
+    color: var(--navy);
+    font-weight: 700;
   }
 
-  .chip[aria-pressed="true"] .check-dot {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #fff;
+  .chip[aria-pressed="true"] .dot {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--gold);
   }
 
   .error-box {
@@ -625,7 +670,7 @@
     margin-top: 12px;
     padding: 12px 14px;
     border-radius: 12px;
-    background: var(--danger-soft);
+    background: var(--danger-bg);
     color: var(--danger);
     font-size: 14px;
     font-weight: 700;
@@ -635,19 +680,19 @@
     display: block;
   }
 
-  /* Preview SMS */
+  /* SMS Preview */
   .sms-preview {
-    background: #F4FAFE;
-    border: 2px solid var(--primary);
+    background: var(--surface-sub);
+    border: 1.5px solid var(--navy);
     border-radius: 16px;
     padding: 18px;
     margin-bottom: 14px;
   }
 
   .sms-preview-label {
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--primary-dark);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--navy);
     margin-bottom: 8px;
   }
 
@@ -658,17 +703,19 @@
     font-size: 15px;
     line-height: 1.65;
     color: var(--ink);
-    font-family: var(--font-body);
+    font-family: var(--font);
+    user-select: text;
+    -webkit-user-select: text;
   }
 
   .info-callout {
-    background: var(--sun-soft);
-    border: 1px solid #F6D88C;
+    background: var(--gold-soft);
+    border: 1px solid #EBD9B2;
     border-radius: 12px;
     padding: 12px 14px;
     font-size: 13.5px;
-    color: #6B4200;
-    line-height: 1.5;
+    color: #5E4518;
+    line-height: 1.55;
   }
 
   .copy-fallback-btn {
@@ -676,43 +723,43 @@
     min-height: 48px;
     margin-top: 12px;
     border-radius: 12px;
-    border: 1.5px solid var(--primary);
-    background: #fff;
-    color: var(--primary-dark);
-    font-family: var(--font-body);
-    font-size: 15px;
-    font-weight: 800;
-    cursor: pointer;
-  }
-
-  .copy-fallback-btn.done {
-    border-color: var(--ok);
-    background: var(--ok-soft);
-    color: var(--ok);
-  }
-
-  /* Buttons */
-  .back-link {
-    margin-top: 14px;
-    min-height: 44px;
-    padding: 0 10px;
-    border: none;
-    background: transparent;
-    color: var(--ink-muted);
-    font-family: var(--font-body);
+    border: 1.5px solid var(--line-strong);
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: var(--font);
     font-size: 14.5px;
     font-weight: 700;
     cursor: pointer;
   }
 
+  .copy-fallback-btn.done {
+    border-color: var(--ok);
+    background: var(--ok-bg);
+    color: var(--ok);
+  }
+
+  .back-link {
+    margin-top: 14px;
+    min-height: 40px;
+    padding: 0 4px;
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Sticky bottom CTA bar */
   .sticky-bar {
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(10px);
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--line);
     padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
     z-index: 20;
     display: none;
@@ -723,7 +770,7 @@
   }
 
   .sticky-inner {
-    max-width: 680px;
+    max-width: 620px;
     margin: 0 auto;
     display: flex;
     gap: 10px;
@@ -733,44 +780,40 @@
     min-height: 52px;
     border-radius: 14px;
     border: none;
-    font-family: var(--font-body);
+    font-family: var(--font);
     font-size: 16px;
-    font-weight: 800;
+    font-weight: 700;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     text-decoration: none;
-    transition: transform 0.1s ease, background 0.12s ease;
-    padding: 0 16px;
+    padding: 0 18px;
+    transition: transform 0.1s ease, opacity 0.12s ease;
   }
 
   .btn:active {
-    transform: scale(0.98);
+    transform: scale(0.985);
+    opacity: 0.92;
   }
 
   .btn-primary {
     flex: 1;
-    background: var(--primary);
+    background: var(--navy);
     color: #FFFFFF;
-    box-shadow: 0 6px 16px rgba(11, 126, 181, 0.25);
-  }
-
-  .btn-primary:hover {
-    background: var(--primary-dark);
   }
 
   .btn-secondary {
-    background: var(--surface-soft);
+    background: var(--surface-sub);
     color: var(--ink);
-    border: 1.5px solid var(--border);
+    border: 1.5px solid var(--line-strong);
   }
 
   /* Modal */
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(11, 49, 74, 0.48);
+    background: rgba(11, 37, 58, 0.52);
     display: none;
     align-items: flex-end;
     justify-content: center;
@@ -782,7 +825,7 @@
     display: flex;
   }
 
-  @media (min-width: 680px) {
+  @media (min-width: 620px) {
     .modal-backdrop {
       align-items: center;
       padding: 20px;
@@ -791,7 +834,7 @@
 
   .modal {
     width: 100%;
-    max-width: 640px;
+    max-width: 600px;
     max-height: 88vh;
     background: var(--surface);
     border-radius: 22px 22px 0 0;
@@ -801,7 +844,7 @@
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
   }
 
-  @media (min-width: 680px) {
+  @media (min-width: 620px) {
     .modal {
       border-radius: 22px;
     }
@@ -809,8 +852,9 @@
 
   .modal-head {
     padding: 16px 18px;
-    background: var(--primary);
-    color: #fff;
+    background: var(--navy);
+    color: #FFFFFF;
+    border-bottom: 2px solid var(--gold);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -819,20 +863,18 @@
 
   .modal-head h2 {
     margin: 0;
-    font-family: var(--font-display);
-    font-size: 21px;
-    font-weight: 400;
+    font-size: 18px;
+    font-weight: 700;
   }
 
   .modal-close {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     border: none;
-    background: rgba(255, 255, 255, 0.2);
-    color: #fff;
-    font-size: 18px;
-    font-weight: 800;
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    font-size: 17px;
     cursor: pointer;
   }
 
@@ -845,13 +887,14 @@
     position: fixed;
     left: 50%;
     bottom: calc(84px + env(safe-area-inset-bottom));
-    transform: translateX(-50%) translateY(16px);
-    background: var(--ink);
-    color: #fff;
-    padding: 11px 18px;
+    transform: translateX(-50%) translateY(14px);
+    background: var(--navy);
+    color: #FFFFFF;
+    border: 1px solid rgba(200, 162, 98, 0.5);
+    padding: 10px 18px;
     border-radius: 999px;
-    font-size: 14px;
-    font-weight: 700;
+    font-size: 13.5px;
+    font-weight: 600;
     opacity: 0;
     pointer-events: none;
     transition: all 0.2s ease;
@@ -863,106 +906,145 @@
     opacity: 1;
     transform: translateX(-50%) translateY(0);
   }
-
-  .desk-footer {
-    text-align: center;
-    margin-top: 14px;
-    font-size: 13.5px;
-    color: var(--ink-muted);
-  }
-
-  .desk-footer a {
-    color: var(--primary-dark);
-    font-weight: 700;
-    text-decoration: none;
-  }
 </style>
 </head>
 <body>
-  <div class="app">
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
-            <path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
-            <circle cx="15" cy="7" r="2.2"/>
-          </svg>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="topbar">
+        <div class="brand">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
+              <path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
+              <circle cx="15" cy="7" r="2"/>
+            </svg>
+          </div>
+          <div class="brand-text">서브마린 동백점</div>
         </div>
-        <div class="brand-name">서브마린 동백점</div>
+        <button type="button" class="guide-open-btn" id="openModalBtn">안내사항 보기</button>
       </div>
-      <button type="button" class="guide-open-btn" id="openModalBtn">안내사항 보기</button>
-    </header>
 
-    <div class="progress-wrap">
-      <div class="progress-meta">
-        <span id="stepText">1 / 6단계</span>
-        <span id="stepLabel">수업 종류 선택</span>
+      <div class="hero-title-row">
+        <h1 class="hero-title">기한석 코치 수업 안내</h1>
+        <span class="hero-step" id="stepText">1 / 6단계</span>
       </div>
       <div class="progress-track">
         <div class="progress-fill" id="progressFill"></div>
       </div>
       <div class="crumb-row" id="crumbRow"></div>
     </div>
+  </header>
 
+  <main class="app">
     <!-- Step 1 -->
     <section class="screen active" id="step-1" aria-label="수업 종류 선택">
       <div class="card">
-        <span class="step-kicker">기한석 코치 수업 안내</span>
-        <h1 class="title">어떤 수업을<br>시작하시나요?</h1>
+        <span class="kicker">수업 종류 선택</span>
+        <h2 class="title">어떤 수업을<br>시작하시나요?</h2>
         <p class="lead">안내사항을 확인하신 뒤, 아이의 수업 정보를 문자로 편하게 보내실 수 있어요.</p>
-        <div class="choice-grid two">
+
+        <div class="choice-list">
           <button type="button" class="choice-tile" data-class-type="정규반">
-            <div>
-              <div class="choice-title">정규반</div>
-              <div class="choice-desc">매주 정해진 요일에 꾸준히 기본기와 영법을 쌓아가요</div>
+            <div class="choice-left">
+              <div class="choice-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="3"/>
+                  <path d="M16 2v4M8 2v4M3 10h18"/>
+                </svg>
+              </div>
+              <div>
+                <div class="choice-title">정규반</div>
+                <div class="choice-desc">매주 정해진 요일에 꾸준히 기본기와 영법을 쌓아요</div>
+                <span class="choice-badge master">마스터 커리큘럼</span>
+              </div>
             </div>
-            <div class="choice-arrow">→</div>
+            <span class="choice-arrow" aria-hidden="true">›</span>
           </button>
+
           <button type="button" class="choice-tile" data-class-type="방학특강">
-            <div>
-              <div class="choice-title">방학특강</div>
-              <div class="choice-desc">방학 기간 동안 집중해서 빠르게 익혀요</div>
+            <div class="choice-left">
+              <div class="choice-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="4"/>
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                </svg>
+              </div>
+              <div>
+                <div class="choice-title">방학특강</div>
+                <div class="choice-desc">방학 기간 동안 집중해서 빠르게 익혀요</div>
+                <span class="choice-badge sprint">집중 속성 완성</span>
+              </div>
             </div>
-            <div class="choice-arrow">→</div>
+            <span class="choice-arrow" aria-hidden="true">›</span>
           </button>
         </div>
-        <div class="time-note">약 2분이면 모두 마칠 수 있어요</div>
-      </div>
-      <div class="desk-footer">
-        안내데스크 <a href="tel:031-299-2866">031-299-2866</a> · <a href="tel:031-299-2868">031-299-2868</a>
+
+        <div class="meta-line">
+          <span>약 2분 소요</span>
+          <span>안내데스크 <a href="tel:031-299-2866">031-299-2866</a> · <a href="tel:031-299-2868">2868</a></span>
+        </div>
       </div>
     </section>
 
     <!-- Step 2 -->
     <section class="screen" id="step-2" aria-label="등록 상황 선택">
       <div class="card">
-        <span class="step-kicker" id="step2Badge">정규반</span>
+        <span class="kicker navy" id="step2Badge">정규반</span>
         <h2 class="title">아이의 등록 상황을<br>알려주세요</h2>
         <p class="lead">선택하신 상황에 맞춰 코치 안내와 이용 사항을 보여드릴게요.</p>
-        <div class="choice-grid">
+
+        <div class="choice-list">
           <button type="button" class="choice-tile" data-reg-type="신규">
-            <div>
-              <div class="choice-title">신규</div>
-              <div class="choice-desc">서브마린 동백점에 처음 왔어요</div>
+            <div class="choice-left">
+              <div class="choice-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 5v14M5 12h14"/>
+                </svg>
+              </div>
+              <div>
+                <div class="choice-title">신규</div>
+                <div class="choice-desc">서브마린 동백점에 처음 왔어요</div>
+              </div>
             </div>
-            <div class="choice-arrow">→</div>
+            <span class="choice-arrow" aria-hidden="true">›</span>
           </button>
+
           <button type="button" class="choice-tile" data-reg-type="리턴">
-            <div>
-              <div class="choice-title">리턴</div>
-              <div class="choice-desc">서브마린에 예전에 다녔던 적이 있어요</div>
+            <div class="choice-left">
+              <div class="choice-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                  <path d="M3 3v5h5"/>
+                </svg>
+              </div>
+              <div>
+                <div class="choice-title">리턴</div>
+                <div class="choice-desc">서브마린에 예전에 다녔던 적이 있어요</div>
+              </div>
             </div>
-            <div class="choice-arrow">→</div>
+            <span class="choice-arrow" aria-hidden="true">›</span>
           </button>
+
           <button type="button" class="choice-tile" data-reg-type="변경">
-            <div>
-              <div class="choice-title">변경</div>
-              <div class="choice-desc">다른 반에서 기한석 코치 반으로 옮겼어요</div>
+            <div class="choice-left">
+              <div class="choice-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 1l4 4-4 4"/>
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                  <path d="M7 23l-4-4 4-4"/>
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                </svg>
+              </div>
+              <div>
+                <div class="choice-title">변경</div>
+                <div class="choice-desc">다른 반에서 기한석 코치 반으로 옮겼어요</div>
+              </div>
             </div>
-            <div class="choice-arrow">→</div>
+            <span class="choice-arrow" aria-hidden="true">›</span>
           </button>
         </div>
+
         <button type="button" class="back-link" data-go="1">← 수업 종류 다시 선택하기</button>
       </div>
     </section>
@@ -970,12 +1052,15 @@
     <!-- Step 3 -->
     <section class="screen" id="step-3" aria-label="코치 맞춤 안내">
       <div class="card">
-        <span class="step-kicker">코치 안내</span>
+        <span class="kicker">코치 안내</span>
         <h2 class="title" id="coachHeading">정규반 · 신규 안내</h2>
-        <div class="coach-letter">
-          <div class="coach-badge">
-            <span class="coach-avatar">기</span>
-            서브마린 동백점 기한석 코치
+        <div class="coach-box">
+          <div class="coach-head">
+            <div class="coach-badge">기</div>
+            <div>
+              <div class="coach-name">기한석 코치</div>
+              <div class="coach-role">서브마린 수영장 동백점</div>
+            </div>
           </div>
           <p id="coachMsgMain"></p>
           <p id="coachMsgSub"></p>
@@ -987,13 +1072,14 @@
     <!-- Step 4 -->
     <section class="screen" id="step-4" aria-label="수업 이용 안내사항">
       <div class="card">
-        <span class="step-kicker sun">필수 확인</span>
+        <span class="kicker">필수 확인</span>
         <h2 class="title">수업 이용 안내사항</h2>
         <p class="lead">수업 시작 전에 아래 내용을 꼭 확인해 주세요.</p>
         <div class="toc" id="mainToc"></div>
         <div class="notice-list" id="mainNoticeList"></div>
-        <div class="desk-footer">
-          서브마린 동백점 <a href="tel:031-299-2866">031-299-2866</a> · <a href="tel:031-299-2868">031-299-2868</a>
+        <div class="meta-line">
+          <span>서브마린 동백점</span>
+          <span><a href="tel:031-299-2866">031-299-2866</a> · <a href="tel:031-299-2868">031-299-2868</a></span>
         </div>
         <button type="button" class="back-link" data-go="3">← 코치 안내로 돌아가기</button>
       </div>
@@ -1002,9 +1088,9 @@
     <!-- Step 5 -->
     <section class="screen" id="step-5" aria-label="아이 정보 입력">
       <div class="card">
-        <span class="step-kicker">정보 입력</span>
+        <span class="kicker navy">정보 입력</span>
         <h2 class="title">아이의 수업 정보를<br>알려주세요</h2>
-        <p class="lead">선택하신 내용이 그대로 문자 초안으로 만들어집니다. <span class="req">*</span> 표시는 꼭 입력해 주세요.</p>
+        <p class="lead">선택하신 내용이 그대로 문자 초안으로 만들어져요. <span class="req">*</span> 표시는 꼭 입력해 주세요.</p>
 
         <div class="field">
           <label class="flabel" for="studentName">학생 이름<span class="req">*</span></label>
@@ -1022,11 +1108,11 @@
           <label class="flabel">현재 수영 상태<span class="req">*</span></label>
           <p class="field-hint">지금 아이와 가장 가까운 것을 하나 골라 주세요.</p>
           <div class="chip-group" id="levelChips">
-            <button type="button" class="chip" data-value="처음 배워요" aria-pressed="false"><span class="check-dot">✓</span>처음 배워요</button>
-            <button type="button" class="chip" data-value="물 적응 중이에요" aria-pressed="false"><span class="check-dot">✓</span>물 적응 중이에요</button>
-            <button type="button" class="chip" data-value="뜨기·발차기를 연습해요" aria-pressed="false"><span class="check-dot">✓</span>뜨기·발차기를 연습해요</button>
-            <button type="button" class="chip" data-value="영법을 배우고 있어요" aria-pressed="false"><span class="check-dot">✓</span>영법을 배우고 있어요</button>
-            <button type="button" class="chip" data-value="코치님이 확인해 주세요" aria-pressed="false"><span class="check-dot">✓</span>코치님이 확인해 주세요</button>
+            <button type="button" class="chip" data-value="처음 배워요" aria-pressed="false"><span class="dot">✓</span>처음 배워요</button>
+            <button type="button" class="chip" data-value="물 적응 중이에요" aria-pressed="false"><span class="dot">✓</span>물 적응 중이에요</button>
+            <button type="button" class="chip" data-value="뜨기·발차기를 연습해요" aria-pressed="false"><span class="dot">✓</span>뜨기·발차기를 연습해요</button>
+            <button type="button" class="chip" data-value="영법을 배우고 있어요" aria-pressed="false"><span class="dot">✓</span>영법을 배우고 있어요</button>
+            <button type="button" class="chip" data-value="코치님이 확인해 주세요" aria-pressed="false"><span class="dot">✓</span>코치님이 확인해 주세요</button>
           </div>
           <input type="text" id="levelCustom" placeholder="직접 적어 주셔도 됩니다 (예: 자유형까지 배웠어요)">
         </div>
@@ -1035,23 +1121,23 @@
           <label class="flabel">원하는 수업 방향<span class="req">*</span></label>
           <p class="field-hint">바라는 방향을 모두 골라 주세요. (여러 개 선택 가능)</p>
           <div class="chip-group" id="goalChips">
-            <button type="button" class="chip" data-value="물에 대한 자신감" aria-pressed="false"><span class="check-dot">✓</span>물에 대한 자신감</button>
-            <button type="button" class="chip" data-value="호흡과 기본기" aria-pressed="false"><span class="check-dot">✓</span>호흡과 기본기</button>
-            <button type="button" class="chip" data-value="영법 자세 교정" aria-pressed="false"><span class="check-dot">✓</span>영법 자세 교정</button>
-            <button type="button" class="chip" data-value="새로운 영법" aria-pressed="false"><span class="check-dot">✓</span>새로운 영법</button>
-            <button type="button" class="chip" data-value="오래 수영하는 체력" aria-pressed="false"><span class="check-dot">✓</span>오래 수영하는 체력</button>
+            <button type="button" class="chip" data-value="물에 대한 자신감" aria-pressed="false"><span class="dot">✓</span>물에 대한 자신감</button>
+            <button type="button" class="chip" data-value="호흡과 기본기" aria-pressed="false"><span class="dot">✓</span>호흡과 기본기</button>
+            <button type="button" class="chip" data-value="영법 자세 교정" aria-pressed="false"><span class="dot">✓</span>영법 자세 교정</button>
+            <button type="button" class="chip" data-value="새로운 영법" aria-pressed="false"><span class="dot">✓</span>새로운 영법</button>
+            <button type="button" class="chip" data-value="오래 수영하는 체력" aria-pressed="false"><span class="dot">✓</span>오래 수영하는 체력</button>
           </div>
-          <input type="text" id="goalCustom" placeholder="직접 적어 주셔도 됩니다 (예: 배영을 꼭 배우고 싶어 해요)">
+          <input type="text" id="goalCustom" placeholder="직접 적어 주셔도 됩니다 (예: 배영을 배우고 싶어 해요)">
         </div>
 
         <div class="field">
           <label class="flabel">원하는 진도 속도<span class="req">*</span></label>
           <p class="field-hint">아이에게 맞는 속도를 하나 골라 주세요.</p>
           <div class="chip-group" id="paceChips">
-            <button type="button" class="chip" data-value="충분히 반복하며 천천히" aria-pressed="false"><span class="check-dot">✓</span>충분히 반복하며 천천히</button>
-            <button type="button" class="chip" data-value="익숙해지면 다음 단계로" aria-pressed="false"><span class="check-dot">✓</span>익숙해지면 다음 단계로</button>
-            <button type="button" class="chip" data-value="가능한 범위에서 빠르게" aria-pressed="false"><span class="check-dot">✓</span>가능한 범위에서 빠르게</button>
-            <button type="button" class="chip" data-value="코치님 판단에 맡길게요" aria-pressed="false"><span class="check-dot">✓</span>코치님 판단에 맡길게요</button>
+            <button type="button" class="chip" data-value="충분히 반복하며 천천히" aria-pressed="false"><span class="dot">✓</span>충분히 반복하며 천천히</button>
+            <button type="button" class="chip" data-value="익숙해지면 다음 단계로" aria-pressed="false"><span class="dot">✓</span>익숙해지면 다음 단계로</button>
+            <button type="button" class="chip" data-value="가능한 범위에서 빠르게" aria-pressed="false"><span class="dot">✓</span>가능한 범위에서 빠르게</button>
+            <button type="button" class="chip" data-value="코치님 판단에 맡길게요" aria-pressed="false"><span class="dot">✓</span>코치님 판단에 맡길게요</button>
           </div>
         </div>
 
@@ -1069,32 +1155,29 @@
     <!-- Step 6 -->
     <section class="screen" id="step-6" aria-label="문자 내용 미리보기">
       <div class="card">
-        <span class="step-kicker sun">마지막 단계</span>
+        <span class="kicker">마지막 단계</span>
         <h2 class="title">보내실 문자를<br>확인해 주세요</h2>
-        <p class="lead">아래 내용을 기한석 코치에게 문자로 보내주시면 확인 후 수업 준비를 도와드릴게요.</p>
+        <p class="lead">아래 버튼을 누르면 문자 앱이 열리며, 내용이 자동으로 채워집니다.</p>
 
         <div class="sms-preview">
-          <div class="sms-preview-label">문자 내용 미리보기 (길게 눌러 복사 가능)</div>
-          <pre class="sms-body" id="smsPreviewText" style="user-select:text;-webkit-user-select:text;"></pre>
+          <div class="sms-preview-label">문자 내용 미리보기</div>
+          <pre class="sms-body" id="smsPreviewText"></pre>
         </div>
 
         <div class="info-callout">
-          <strong>문자 앱이 열리지 않을 때</strong><br>
-          카톡 안에서 열면 문자 앱이 바로 안 뜰 수 있어요. 아래 버튼으로 전체 선택하거나 위 내용을 길게 눌러 복사한 뒤 문자·카톡으로 보내주세요.
+          문자 앱이 열리지 않을 때는 아래 버튼으로 복사하거나 위 문자를 길게 눌러 문자·카톡으로 보내주세요.
         </div>
 
         <button type="button" class="copy-fallback-btn" id="copySmsBtn">문자 내용 전체 선택 · 복사</button>
         <button type="button" class="back-link" data-go="5">← 입력 내용 수정하기</button>
       </div>
     </section>
-  </div>
+  </main>
 
-  <!-- Sticky bottom action bar -->
   <div class="sticky-bar" id="stickyBar">
     <div class="sticky-inner" id="stickyInner"></div>
   </div>
 
-  <!-- Always-available notice modal -->
   <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
       <div class="modal-head">
@@ -1113,14 +1196,6 @@
 <script>
 (function () {
   const COACH_PHONE = "01050306336";
-  const STEP_LABELS = {
-    1: "수업 종류 선택",
-    2: "등록 상황 선택",
-    3: "코치 안내",
-    4: "수업 이용 안내사항",
-    5: "아이 정보 입력",
-    6: "문자 보내기"
-  };
 
   const state = {
     step: 1,
@@ -1158,7 +1233,6 @@
   }
 
   function buildNoticeData(mode) {
-    // mode: 'modal' | 'page'
     const isCamp = state.classType === "방학특강";
     const reg = state.regType;
 
@@ -1359,7 +1433,6 @@
     document.getElementById(`step-${n}`).classList.add("active");
 
     document.getElementById("stepText").textContent = `${n} / 6단계`;
-    document.getElementById("stepLabel").textContent = STEP_LABELS[n];
     document.getElementById("progressFill").style.width = `${(n / 6) * 100}%`;
 
     if (n === 2) {
@@ -1422,7 +1495,6 @@
     setTimeout(() => t.classList.remove("show"), 2000);
   }
 
-  // Step 1 choices — reset regType so stale chips never linger!
   document.querySelectorAll("[data-class-type]").forEach(btn => {
     btn.addEventListener("click", () => {
       const next = btn.dataset.classType;
@@ -1434,7 +1506,6 @@
     });
   });
 
-  // Step 2 choices
   document.querySelectorAll("[data-reg-type]").forEach(btn => {
     btn.addEventListener("click", () => {
       state.regType = btn.dataset.regType;
@@ -1442,17 +1513,14 @@
     });
   });
 
-  // Back links
   document.querySelectorAll("[data-go]").forEach(btn => {
     btn.addEventListener("click", () => goStep(Number(btn.dataset.go)));
   });
 
-  // Single-select chip groups
   document.querySelectorAll("#levelChips .chip").forEach(btn => {
     btn.addEventListener("click", () => {
       const val = btn.dataset.value;
-      const already = state.level === val;
-      state.level = already ? "" : val;
+      state.level = state.level === val ? "" : val;
       document.querySelectorAll("#levelChips .chip").forEach(c => {
         c.setAttribute("aria-pressed", c.dataset.value === state.level ? "true" : "false");
       });
@@ -1462,15 +1530,13 @@
   document.querySelectorAll("#paceChips .chip").forEach(btn => {
     btn.addEventListener("click", () => {
       const val = btn.dataset.value;
-      const already = state.pace === val;
-      state.pace = already ? "" : val;
+      state.pace = state.pace === val ? "" : val;
       document.querySelectorAll("#paceChips .chip").forEach(c => {
         c.setAttribute("aria-pressed", c.dataset.value === state.pace ? "true" : "false");
       });
     });
   });
 
-  // Multi-select chip group
   document.querySelectorAll("#goalChips .chip").forEach(btn => {
     btn.addEventListener("click", () => {
       const val = btn.dataset.value;
@@ -1484,7 +1550,6 @@
     });
   });
 
-  // Select & copy SMS text (works in WebView + mobile browsers)
   document.getElementById("copySmsBtn").addEventListener("click", () => {
     const previewEl = document.getElementById("smsPreviewText");
     const text = buildSmsBody();
@@ -1524,7 +1589,6 @@
     }
   });
 
-  // Modal controls
   const modal = document.getElementById("guideModal");
   document.getElementById("openModalBtn").addEventListener("click", () => {
     renderNotices(
