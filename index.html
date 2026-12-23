@@ -606,7 +606,14 @@
 
   textarea {
     min-height: 92px;
-    resize: vertical;
+    resize: none;
+    overflow: hidden;
+  }
+
+  textarea.auto-compact {
+    min-height: 50px;
+    resize: none;
+    overflow: hidden;
   }
 
   input[type="text"]:focus,
@@ -1065,7 +1072,7 @@
             <button type="button" class="chip" data-value="영법을 배우고 있어요" aria-pressed="false"><span class="dot">✓</span>영법을 배우고 있어요</button>
             <button type="button" class="chip" data-value="코치님이 확인해 주세요" aria-pressed="false"><span class="dot">✓</span>코치님이 확인해 주세요</button>
           </div>
-          <input type="text" id="levelCustom" placeholder="직접 적어 주셔도 됩니다 (예: 자유형까지 배웠어요)">
+          <textarea class="auto-compact auto-grow" id="levelCustom" rows="1" placeholder="직접 적어 주셔도 됩니다 (예: 자유형까지 배웠어요)"></textarea>
         </div>
 
         <div class="field">
@@ -1078,7 +1085,7 @@
             <button type="button" class="chip" data-value="새로운 영법" aria-pressed="false"><span class="dot">✓</span>새로운 영법</button>
             <button type="button" class="chip" data-value="오래 수영하는 체력" aria-pressed="false"><span class="dot">✓</span>오래 수영하는 체력</button>
           </div>
-          <input type="text" id="goalCustom" placeholder="직접 적어 주셔도 됩니다 (예: 배영을 배우고 싶어 해요)">
+          <textarea class="auto-compact auto-grow" id="goalCustom" rows="1" placeholder="직접 적어 주셔도 됩니다 (예: 배영을 배우고 싶어 해요)"></textarea>
         </div>
 
         <div class="field">
@@ -1095,7 +1102,7 @@
         <div class="field">
           <label class="flabel" for="extraNote">코치에게 전하고 싶은 내용</label>
           <p class="field-hint">건강이나 주의할 점 등 미리 알려 주시면 수업에 큰 도움이 돼요. (선택)</p>
-          <textarea id="extraNote" placeholder="예) 귀에 물이 들어가면 아파하는 편이에요 / 물을 조금 무서워해요"></textarea>
+          <textarea class="auto-grow" id="extraNote" rows="3" placeholder="예) 귀에 물이 들어가면 아파하는 편이에요 / 물을 조금 무서워해요"></textarea>
         </div>
 
         <div class="error-box" id="formError" role="alert"></div>
@@ -1451,6 +1458,11 @@
         "page"
       );
     }
+    if (n === 5) {
+      setTimeout(() => {
+        document.querySelectorAll(".auto-grow").forEach(el => autoGrowTextarea(el));
+      }, 0);
+    }
     if (n === 6) {
       document.getElementById("smsPreviewText").textContent = buildSmsBody();
       const copyBtn = document.getElementById("copySmsBtn");
@@ -1594,6 +1606,18 @@
   document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("open"));
   modal.addEventListener("click", e => {
     if (e.target === modal) modal.classList.remove("open");
+  });
+
+  function autoGrowTextarea(el) {
+    el.style.height = "auto";
+    if (el.scrollHeight > 0) {
+      el.style.height = el.scrollHeight + "px";
+    }
+  }
+
+  document.querySelectorAll(".auto-grow").forEach(el => {
+    el.addEventListener("input", () => autoGrowTextarea(el));
+    autoGrowTextarea(el);
   });
 
   renderStickyBar();
