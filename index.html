@@ -56,7 +56,7 @@
   }
 
   body {
-    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    padding-bottom: calc(116px + env(safe-area-inset-bottom));
   }
 
   /* Deep navy hero top band (#1) */
@@ -1359,6 +1359,15 @@
     }
     if (state.regType && state.step > 2) {
       crumbs.push(`<button type="button" class="crumb-btn" data-go="2">${state.regType} <span>수정</span></button>`);
+    }
+    if (state.step > 3) {
+      crumbs.push(`<button type="button" class="crumb-btn" data-go="3">인사 <span>✓</span></button>`);
+    }
+    if (state.step > 4) {
+      crumbs.push(`<button type="button" class="crumb-btn" data-go="4">안내 확인 <span>✓</span></button>`);
+    }
+    if (state.step > 5) {
+      crumbs.push(`<button type="button" class="crumb-btn" data-go="5">정보 입력 <span>수정</span></button>`);
     }
     row.innerHTML = crumbs.join("");
     row.querySelectorAll(".crumb-btn").forEach(btn => {
