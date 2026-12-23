@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>서브마린 동백점 학부모 안내</title>
+<style>
+  /*
+    Look exploration (off the phone):
+    1. Clear indoor swimming pool deck with cerulean water & white lane markers
+    2. Coach's waterproof acrylic clipboard with snap-tab checklist cards
+    3. Bright kids' swim-club sticker welcome booklet
+    Chosen: Clear indoor pool deck — bright water-blue ground (#E8F5FC),
+    crisp white swim-lane cards, deep pool-ink text (#0B314A), energetic
+    pool-tile blue (#0B7EB5) primary actions, and sunny amber (#F59E0B) badge.
+    Warm, reassuring, and unmistakably a children's swimming club.
+  */
+
+  :root {
+    --ground: #E8F5FC;
+    --ground-deep: #D5ECFA;
+    --surface: #FFFFFF;
+    --surface-soft: #F3FAFE;
+    --ink: #0B314A;
+    --ink-muted: #42647B;
+    --primary: #0B7EB5;
+    --primary-dark: #07608C;
+    --primary-soft: #DFF1FB;
+    --sun: #F59E0B;
+    --sun-soft: #FEF4DF;
+    --danger: #C23A3A;
+    --danger-soft: #FDECEC;
+    --ok: #137A55;
+    --ok-soft: #E5F6EE;
+    --border: #CBE2F0;
+    --radius: 18px;
+    --radius-sm: 12px;
+    --shadow: 0 8px 24px rgba(11, 49, 74, 0.08);
+    --font-display: 'Jua', 'Pretendard', system-ui, sans-serif;
+    --font-body: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-image:
+      linear-gradient(180deg, rgba(11, 126, 181, 0.10) 0%, rgba(232, 245, 252, 0) 240px),
+      repeating-linear-gradient(
+        90deg,
+        transparent 0,
+        transparent 88px,
+        rgba(255, 255, 255, 0.35) 88px,
+        rgba(255, 255, 255, 0.35) 90px
+      );
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+
+  .app {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 14px 16px 24px;
+  }
+
+  /* Header & lane progress */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: var(--primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(11, 126, 181, 0.25);
+  }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .guide-open-btn {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--primary);
+    background: var(--surface);
+    color: var(--primary-dark);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: transform 0.12s ease, background 0.12s ease;
+  }
+
+  .guide-open-btn:active {
+    transform: scale(0.96);
+    background: var(--primary-soft);
+  }
+
+  .progress-wrap {
+    margin-bottom: 14px;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+
+  .progress-track {
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(11, 49, 74, 0.10);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 16.6%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--primary) 0%, #2AA9DF 100%);
+    transition: width 0.28s ease;
+  }
+
+  .crumb-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .crumb-btn {
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .crumb-btn span {
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .crumb-btn:active {
+    transform: scale(0.97);
+  }
+
+  /* Main card */
+  .screen {
+    display: none;
+    animation: fadeUp 0.2s ease;
+  }
+
+  .screen.active {
+    display: block;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(203, 226, 240, 0.9);
+  }
+
+  .step-kicker {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .step-kicker.sun {
+    background: var(--sun-soft);
+    color: #9A5B00;
+  }
+
+  h1.title {
+    font-family: var(--font-display);
+    font-size: 30px;
+    line-height: 1.25;
+    margin: 0 0 10px;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  h2.title {
+    font-family: var(--font-display);
+    font-size: 25px;
+    line-height: 1.3;
+    margin: 0 0 8px;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  .lead {
+    margin: 0 0 18px;
+    color: var(--ink-muted);
+    font-size: 15px;
+  }
+
+  /* Big choice tiles */
+  .choice-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  @media (min-width: 560px) {
+    .choice-grid.two {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .choice-tile {
+    width: 100%;
+    text-align: left;
+    min-height: 82px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    border: 2px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--ink);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--font-body);
+    transition: border-color 0.14s ease, background 0.14s ease, transform 0.12s ease;
+  }
+
+  .choice-tile:hover {
+    border-color: var(--primary);
+    background: #FFFFFF;
+  }
+
+  .choice-tile:active {
+    transform: scale(0.98);
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  .choice-title {
+    font-family: var(--font-display);
+    font-size: 21px;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  .choice-desc {
+    font-size: 14px;
+    color: var(--ink-muted);
+    line-height: 1.4;
+  }
+
+  .choice-arrow {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-weight: 800;
+    font-size: 16px;
+  }
+
+  .time-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  /* Coach message box */
+  .coach-letter {
+    background: var(--surface-soft);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+
+  .coach-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+  }
+
+  .coach-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 16px;
+  }
+
+  .coach-letter p {
+    margin: 0 0 10px;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+
+  .coach-letter p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Notice sections */
+  .toc {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin: 0 0 14px;
+    min-width: 0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .toc::-webkit-scrollbar {
+    display: none;
+  }
+
+  .toc-btn {
+    min-height: 38px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .toc-btn:active {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+  }
+
+  .notice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .notice-item {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px 16px;
+    background: var(--surface-soft);
+    scroll-margin-top: 16px;
+  }
+
+  .notice-item h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .notice-item p {
+    margin: 0 0 8px;
+    font-size: 14.5px;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .notice-item p:last-child {
+    margin-bottom: 0;
+  }
+
+  .warn {
+    color: var(--danger);
+    font-weight: 700;
+  }
+
+  .tag-inline {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--sun-soft);
+    color: #9A5B00;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+
+  .tel-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .tel-btn {
+    min-height: 46px;
+    border-radius: 12px;
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 6px 8px;
+  }
+
+  .tel-btn small {
+    font-size: 11px;
+    opacity: 0.9;
+    font-weight: 600;
+  }
+
+  .tel-btn:active {
+    background: var(--primary-dark);
+  }
+
+  /* Form controls */
+  .field {
+    margin-bottom: 18px;
+  }
+
+  .field:last-of-type {
+    margin-bottom: 8px;
+  }
+
+  .field label.flabel {
+    display: block;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+
+  .req {
+    color: var(--danger);
+    margin-left: 2px;
+  }
+
+  .field-hint {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin: 0 0 8px;
+  }
+
+  input[type="text"],
+  textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.45;
+    outline: none;
+    transition: border-color 0.14s ease, box-shadow 0.14s ease;
+  }
+
+  textarea {
+    min-height: 88px;
+    resize: vertical;
+  }
+
+  input[type="text"]:focus,
+  textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(11, 126, 181, 0.16);
+  }
+
+  .chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .chip {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.12s ease;
+  }
+
+  .chip .check-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: transparent;
+    flex-shrink: 0;
+  }
+
+  .chip[aria-pressed="true"] {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    font-weight: 800;
+  }
+
+  .chip[aria-pressed="true"] .check-dot {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  .error-box {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--danger-soft);
+    color: var(--danger);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .error-box.show {
+    display: block;
+  }
+
+  /* Preview SMS */
+  .sms-preview {
+    background: #F4FAFE;
+    border: 2px solid var(--primary);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+
+  .sms-preview-label {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+  }
+
+  .sms-body {
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--ink);
+    font-family: var(--font-body);
+  }
+
+  .info-callout {
+    background: var(--sun-soft);
+    border: 1px solid #F6D88C;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    color: #6B4200;
+    line-height: 1.5;
+  }
+
+  .copy-fallback-btn {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary-dark);
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .copy-fallback-btn.done {
+    border-color: var(--ok);
+    background: var(--ok-soft);
+    color: var(--ok);
+  }
+
+  /* Buttons */
+  .back-link {
+    margin-top: 14px;
+    min-height: 44px;
+    padding: 0 10px;
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .sticky-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    z-index: 20;
+    display: none;
+  }
+
+  .sticky-bar.show {
+    display: block;
+  }
+
+  .sticky-inner {
+    max-width: 680px;
+    margin: 0 auto;
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn {
+    min-height: 52px;
+    border-radius: 14px;
+    border: none;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: transform 0.1s ease, background 0.12s ease;
+    padding: 0 16px;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    flex: 1;
+    background: var(--primary);
+    color: #FFFFFF;
+    box-shadow: 0 6px 16px rgba(11, 126, 181, 0.25);
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-dark);
+  }
+
+  .btn-secondary {
+    background: var(--surface-soft);
+    color: var(--ink);
+    border: 1.5px solid var(--border);
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 49, 74, 0.48);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 50;
+    padding: 16px 0 0;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 680px) {
+    .modal-backdrop {
+      align-items: center;
+      padding: 20px;
+    }
+  }
+
+  .modal {
+    width: 100%;
+    max-width: 640px;
+    max-height: 88vh;
+    background: var(--surface);
+    border-radius: 22px 22px 0 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  }
+
+  @media (min-width: 680px) {
+    .modal {
+      border-radius: 22px;
+    }
+  }
+
+  .modal-head {
+    padding: 16px 18px;
+    background: var(--primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .modal-head h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 400;
+  }
+
+  .modal-close {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .modal-body {
+    padding: 16px 18px calc(24px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(16px);
+    background: var(--ink);
+    color: #fff;
+    padding: 11px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 60;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .desk-footer {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+  }
+
+  .desk-footer a {
+    color: var(--primary-dark);
+    font-weight: 700;
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
+            <path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
+            <circle cx="15" cy="7" r="2.2"/>
+          </svg>
+        </div>
+        <div class="brand-name">서브마린 동백점</div>
+      </div>
+      <button type="button" class="guide-open-btn" id="openModalBtn">안내사항 보기</button>
+    </header>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="stepText">1 / 6단계</span>
+        <span id="stepLabel">수업 종류 선택</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="crumb-row" id="crumbRow"></div>
+    </div>
+
+    <!-- Step 1 -->
+    <section class="screen active" id="step-1" aria-label="수업 종류 선택">
+      <div class="card">
+        <span class="step-kicker">기한석 코치 수업 안내</span>
+        <h1 class="title">어떤 수업을<br>시작하시나요?</h1>
+        <p class="lead">안내사항을 확인하신 뒤, 아이의 수업 정보를 문자로 편하게 보내실 수 있어요.</p>
+        <div class="choice-grid two">
+          <button type="button" class="choice-tile" data-class-type="정규반">
+            <div>
+              <div class="choice-title">정규반</div>
+              <div class="choice-desc">매주 정해진 요일에 꾸준히 기본기와 영법을 쌓아가요</div>
+            </div>
+            <div class="choice-arrow">→</div>
+          </button>
+          <button type="button" class="choice-tile" data-class-type="방학특강">
+            <div>
+              <div class="choice-title">방학특강</div>
+              <div class="choice-desc">방학 기간 동안 집중해서 빠르게 익혀요</div>
+            </div>
+            <div class="choice-arrow">→</div>
+          </button>
+        </div>
+        <div class="time-note">약 2분이면 모두 마칠 수 있어요</div>
+      </div>
+      <div class="desk-footer">
+        안내데스크 <a href="tel:031-299-2866">031-299-2866</a> · <a href="tel:031-299-2868">031-299-2868</a>
+      </div>
+    </section>
+
+    <!-- Step 2 -->
+    <section class="screen" id="step-2" aria-label="등록 상황 선택">
+      <div class="card">
+        <span class="step-kicker" id="step2Badge">정규반</span>
+        <h2 class="title">아이의 등록 상황을<br>알려주세요</h2>
+        <p class="lead">선택하신 상황에 맞춰 코치 안내와 이용 사항을 보여드릴게요.</p>
+        <div class="choice-grid">
+          <button type="button" class="choice-tile" data-reg-type="신규">
+            <div>
+              <div class="choice-title">신규</div>
+              <div class="choice-desc">서브마린 동백점에 처음 왔어요</div>
+            </div>
+            <div class="choice-arrow">→</div>
+          </button>
+          <button type="button" class="choice-tile" data-reg-type="리턴">
+            <div>
+              <div class="choice-title">리턴</div>
+              <div class="choice-desc">서브마린에 예전에 다녔던 적이 있어요</div>
+            </div>
+            <div class="choice-arrow">→</div>
+          </button>
+          <button type="button" class="choice-tile" data-reg-type="변경">
+            <div>
+              <div class="choice-title">변경</div>
+              <div class="choice-desc">다른 반에서 기한석 코치 반으로 옮겼어요</div>
+            </div>
+            <div class="choice-arrow">→</div>
+          </button>
+        </div>
+        <button type="button" class="back-link" data-go="1">← 수업 종류 다시 선택하기</button>
+      </div>
+    </section>
+
+    <!-- Step 3 -->
+    <section class="screen" id="step-3" aria-label="코치 맞춤 안내">
+      <div class="card">
+        <span class="step-kicker">코치 안내</span>
+        <h2 class="title" id="coachHeading">정규반 · 신규 안내</h2>
+        <div class="coach-letter">
+          <div class="coach-badge">
+            <span class="coach-avatar">기</span>
+            서브마린 동백점 기한석 코치
+          </div>
+          <p id="coachMsgMain"></p>
+          <p id="coachMsgSub"></p>
+        </div>
+        <button type="button" class="back-link" data-go="2">← 등록 상황 다시 선택하기</button>
+      </div>
+    </section>
+
+    <!-- Step 4 -->
+    <section class="screen" id="step-4" aria-label="수업 이용 안내사항">
+      <div class="card">
+        <span class="step-kicker sun">필수 확인</span>
+        <h2 class="title">수업 이용 안내사항</h2>
+        <p class="lead">수업 시작 전에 아래 내용을 꼭 확인해 주세요.</p>
+        <div class="toc" id="mainToc"></div>
+        <div class="notice-list" id="mainNoticeList"></div>
+        <div class="desk-footer">
+          서브마린 동백점 <a href="tel:031-299-2866">031-299-2866</a> · <a href="tel:031-299-2868">031-299-2868</a>
+        </div>
+        <button type="button" class="back-link" data-go="3">← 코치 안내로 돌아가기</button>
+      </div>
+    </section>
+
+    <!-- Step 5 -->
+    <section class="screen" id="step-5" aria-label="아이 정보 입력">
+      <div class="card">
+        <span class="step-kicker">정보 입력</span>
+        <h2 class="title">아이의 수업 정보를<br>알려주세요</h2>
+        <p class="lead">선택하신 내용이 그대로 문자 초안으로 만들어집니다. <span class="req">*</span> 표시는 꼭 입력해 주세요.</p>
+
+        <div class="field">
+          <label class="flabel" for="studentName">학생 이름<span class="req">*</span></label>
+          <p class="field-hint">형제자매가 함께 다니면 한 명씩 따로 보내주세요.</p>
+          <input type="text" id="studentName" placeholder="예) 김민준">
+        </div>
+
+        <div class="field">
+          <label class="flabel" for="classSchedule">수업 요일·시간<span class="req">*</span></label>
+          <p class="field-hint">등록하신 수업 요일과 시간을 적어 주세요.</p>
+          <input type="text" id="classSchedule" placeholder="예) 월수금 4시 / 화목 5시">
+        </div>
+
+        <div class="field">
+          <label class="flabel">현재 수영 상태<span class="req">*</span></label>
+          <p class="field-hint">지금 아이와 가장 가까운 것을 하나 골라 주세요.</p>
+          <div class="chip-group" id="levelChips">
+            <button type="button" class="chip" data-value="처음 배워요" aria-pressed="false"><span class="check-dot">✓</span>처음 배워요</button>
+            <button type="button" class="chip" data-value="물 적응 중이에요" aria-pressed="false"><span class="check-dot">✓</span>물 적응 중이에요</button>
+            <button type="button" class="chip" data-value="뜨기·발차기를 연습해요" aria-pressed="false"><span class="check-dot">✓</span>뜨기·발차기를 연습해요</button>
+            <button type="button" class="chip" data-value="영법을 배우고 있어요" aria-pressed="false"><span class="check-dot">✓</span>영법을 배우고 있어요</button>
+            <button type="button" class="chip" data-value="코치님이 확인해 주세요" aria-pressed="false"><span class="check-dot">✓</span>코치님이 확인해 주세요</button>
+          </div>
+          <input type="text" id="levelCustom" placeholder="직접 적어 주셔도 됩니다 (예: 자유형까지 배웠어요)">
+        </div>
+
+        <div class="field">
+          <label class="flabel">원하는 수업 방향<span class="req">*</span></label>
+          <p class="field-hint">바라는 방향을 모두 골라 주세요. (여러 개 선택 가능)</p>
+          <div class="chip-group" id="goalChips">
+            <button type="button" class="chip" data-value="물에 대한 자신감" aria-pressed="false"><span class="check-dot">✓</span>물에 대한 자신감</button>
+            <button type="button" class="chip" data-value="호흡과 기본기" aria-pressed="false"><span class="check-dot">✓</span>호흡과 기본기</button>
+            <button type="button" class="chip" data-value="영법 자세 교정" aria-pressed="false"><span class="check-dot">✓</span>영법 자세 교정</button>
+            <button type="button" class="chip" data-value="새로운 영법" aria-pressed="false"><span class="check-dot">✓</span>새로운 영법</button>
+            <button type="button" class="chip" data-value="오래 수영하는 체력" aria-pressed="false"><span class="check-dot">✓</span>오래 수영하는 체력</button>
+          </div>
+          <input type="text" id="goalCustom" placeholder="직접 적어 주셔도 됩니다 (예: 배영을 꼭 배우고 싶어 해요)">
+        </div>
+
+        <div class="field">
+          <label class="flabel">원하는 진도 속도<span class="req">*</span></label>
+          <p class="field-hint">아이에게 맞는 속도를 하나 골라 주세요.</p>
+          <div class="chip-group" id="paceChips">
+            <button type="button" class="chip" data-value="충분히 반복하며 천천히" aria-pressed="false"><span class="check-dot">✓</span>충분히 반복하며 천천히</button>
+            <button type="button" class="chip" data-value="익숙해지면 다음 단계로" aria-pressed="false"><span class="check-dot">✓</span>익숙해지면 다음 단계로</button>
+            <button type="button" class="chip" data-value="가능한 범위에서 빠르게" aria-pressed="false"><span class="check-dot">✓</span>가능한 범위에서 빠르게</button>
+            <button type="button" class="chip" data-value="코치님 판단에 맡길게요" aria-pressed="false"><span class="check-dot">✓</span>코치님 판단에 맡길게요</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="flabel" for="extraNote">코치에게 전하고 싶은 내용</label>
+          <p class="field-hint">건강이나 주의할 점 등 미리 알려 주시면 수업에 큰 도움이 돼요. (선택)</p>
+          <textarea id="extraNote" placeholder="예) 귀에 물이 들어가면 아파하는 편이에요 / 물을 조금 무서워해요"></textarea>
+        </div>
+
+        <div class="error-box" id="formError" role="alert"></div>
+        <button type="button" class="back-link" data-go="4">← 안내사항 다시 보기</button>
+      </div>
+    </section>
+
+    <!-- Step 6 -->
+    <section class="screen" id="step-6" aria-label="문자 내용 미리보기">
+      <div class="card">
+        <span class="step-kicker sun">마지막 단계</span>
+        <h2 class="title">보내실 문자를<br>확인해 주세요</h2>
+        <p class="lead">아래 내용을 기한석 코치에게 문자로 보내주시면 확인 후 수업 준비를 도와드릴게요.</p>
+
+        <div class="sms-preview">
+          <div class="sms-preview-label">문자 내용 미리보기 (길게 눌러 복사 가능)</div>
+          <pre class="sms-body" id="smsPreviewText" style="user-select:text;-webkit-user-select:text;"></pre>
+        </div>
+
+        <div class="info-callout">
+          <strong>문자 앱이 열리지 않을 때</strong><br>
+          카톡 안에서 열면 문자 앱이 바로 안 뜰 수 있어요. 아래 버튼으로 전체 선택하거나 위 내용을 길게 눌러 복사한 뒤 문자·카톡으로 보내주세요.
+        </div>
+
+        <button type="button" class="copy-fallback-btn" id="copySmsBtn">문자 내용 전체 선택 · 복사</button>
+        <button type="button" class="back-link" data-go="5">← 입력 내용 수정하기</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Sticky bottom action bar -->
+  <div class="sticky-bar" id="stickyBar">
+    <div class="sticky-inner" id="stickyInner"></div>
+  </div>
+
+  <!-- Always-available notice modal -->
+  <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="modalTitle">수업 이용 안내사항</h2>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="toc" id="modalToc"></div>
+        <div class="notice-list" id="modalNoticeList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  const COACH_PHONE = "01050306336";
+  const STEP_LABELS = {
+    1: "수업 종류 선택",
+    2: "등록 상황 선택",
+    3: "코치 안내",
+    4: "수업 이용 안내사항",
+    5: "아이 정보 입력",
+    6: "문자 보내기"
+  };
+
+  const state = {
+    step: 1,
+    classType: "",
+    regType: "",
+    level: "",
+    goals: new Set(),
+    pace: ""
+  };
+
+  function getCoachMessage() {
+    const isCamp = state.classType === "방학특강";
+    const reg = state.regType;
+
+    let main = "";
+    if (!isCamp && reg === "신규") {
+      main = "안녕하세요, 서브마린 동백점 기한석 코치입니다. 정규반 수업을 시작하게 되어 반갑습니다. 처음에는 아이가 물에서 얼마나 편안한지, 호흡과 뜨기 같은 기본 동작에 어느 정도 익숙한지를 먼저 확인하겠습니다. 다른 곳에서 배운 경험이 있다면 함께 알려주세요. 서두르지 않고 기본기를 단단히 쌓아 아이의 속도에 맞춰 단계별로 지도하겠습니다.";
+    } else if (!isCamp && reg === "리턴") {
+      main = "안녕하세요, 서브마린 동백점 기한석 코치입니다. 다시 찾아주셔서 정말 반갑습니다. 예전에 배웠던 감각이 어느 정도 남아 있는지 편하게 확인한 뒤, 아이에게 맞는 단계부터 자연스럽게 이어서 지도하겠습니다.";
+    } else if (!isCamp && reg === "변경") {
+      main = "안녕하세요, 서브마린 동백점 기한석 코치입니다. 제 반으로 옮겨와 주셔서 반갑습니다. 이전 반에서 하던 진도와 이어서 배우고 싶은 부분을 알려주시면, 흐름이 끊기지 않게 자연스럽게 이어서 지도하겠습니다.";
+    } else if (isCamp && reg === "신규") {
+      main = "안녕하세요, 서브마린 동백점 기한석 코치입니다. 방학특강으로 수업을 시작하게 되어 반갑습니다. 특강은 기간이 정해져 있어, 아이가 물에 얼마나 익숙한지와 다른 곳에서 배운 경험을 먼저 확인하고 집중할 목표를 정하겠습니다. 처음 배우는 아이라면 물 적응과 호흡, 뜨기 같은 기본 동작에서 자신감을 얻는 것을 우선으로 지도하겠습니다.";
+    } else if (isCamp && reg === "리턴") {
+      main = "안녕하세요, 서브마린 동백점 기한석 코치입니다. 방학특강으로 다시 만나게 되어 반갑습니다. 예전에 익힌 동작을 빠르게 점검하고, 특강 기간 안에 목표한 한 단계를 확실히 다질 수 있도록 집중 지도하겠습니다.";
+    } else {
+      main = "안녕하세요, 서브마린 동백점 기한석 코치입니다. 방학특강에서 제 반으로 변경하게 되어 반갑습니다. 이전 반에서 하던 진도와 이어서 배우고 싶은 부분을 알려주시면, 특강 기간 안에 눈에 보이는 변화가 있도록 집중 연습하겠습니다.";
+    }
+
+    const sub = reg === "신규"
+      ? "다음 화면에서 준비물, 등록선물, 보강·환불 등 수업 이용 안내사항을 확인해 주세요."
+      : "다음 화면에서 보강·환불·셔틀 등 수업 이용 안내사항을 가볍게 확인해 주세요.";
+
+    return { main, sub };
+  }
+
+  function buildNoticeData(mode) {
+    // mode: 'modal' | 'page'
+    const isCamp = state.classType === "방학특강";
+    const reg = state.regType;
+
+    let giftLine = "";
+    if (mode === "page" && reg === "신규") {
+      giftLine = "<strong>등록선물:</strong> 신규 등록자에 한해 시작 당일 가방과 수모를 제공해 드립니다.";
+    } else if (mode === "page" && (reg === "리턴" || reg === "변경")) {
+      giftLine = "<strong>등록선물:</strong> 리턴·반 변경 회원은 별도 등록선물이 없으며, 필요하시면 안내데스크에서 구매하실 수 있습니다.";
+    } else {
+      giftLine = "<strong>등록선물:</strong> 신규 등록자는 시작 당일 가방과 수모를 제공해 드립니다. 리턴·변경 회원은 별도 제공되지 않으며 필요하시면 구매하실 수 있습니다.";
+    }
+
+    const makeupRule = mode === "page"
+      ? (isCamp
+          ? "결석 시 보강은 <strong>5회당 1회</strong>만 가능하며 당월 소진을 원칙으로 합니다. (선보강 가능)"
+          : "결석 시 보강은 <strong>4회당 1회</strong>만 가능하며 당월 소진을 원칙으로 합니다. (선보강 가능)")
+      : "결석 시 보강은 정규반 <strong>4회당 1회</strong>, 방학특강 <strong>5회당 1회</strong>만 가능하며 당월 소진을 원칙으로 합니다. (선보강 가능)";
+
+    const delayTag = isCamp && mode === "page" ? '<span class="tag-inline">정규반 기준</span>' : '';
+    const reregTag = isCamp && mode === "page" ? '<span class="tag-inline">정규반 기준</span>' : '';
+
+    return [
+      {
+        id: "prep",
+        short: "준비물",
+        title: "준비물",
+        html: `
+          <p><strong>준비물:</strong> 수영복, 수경, 개인 수건</p>
+          <p>${giftLine}</p>
+        `
+      },
+      {
+        id: "makeup",
+        short: "보강",
+        title: "결석 시 보강",
+        html: `
+          <p>${makeupRule}</p>
+          <p>보강일은 차량 지원이 불가하며, <span class="warn">보강 당일 시간 변경·결석·취소 시 보강이 소멸</span>됩니다. (전날까지 연락 주시면 변경·취소 가능)</p>
+          <p>결석 및 보강 신청은 안내데스크로 전화해 주세요.</p>
+          <div class="tel-row">
+            <a class="tel-btn" href="tel:031-299-2866"><small>안내데스크</small>031-299-2866</a>
+            <a class="tel-btn" href="tel:031-299-2868"><small>안내데스크</small>031-299-2868</a>
+          </div>
+        `
+      },
+      {
+        id: "delay",
+        short: "연기",
+        title: `연기 신청 ${delayTag}`,
+        html: isCamp && mode === "page"
+          ? `<p>방학특강은 정해진 기간으로 운영되어 일반 연기가 어려울 수 있습니다. 부득이한 사정이 있을 때는 안내데스크나 담당 선생님께 먼저 문의해 주세요.</p>
+             <p>정규반 기준: 최소 2주~최대 2달(최대 2회) 가능하며, 기간·병명이 적힌 진료확인서(또는 의사 소견서)와 정확한 연기 날짜를 문자로 보내주셔야 합니다. <span class="warn">연기 후 환불은 불가합니다.</span></p>`
+          : `<p>연기 신청은 최소 2주부터 최대 2달까지 가능합니다. (최대 2회 가능) <span class="warn">단, 연기 후 환불은 불가합니다.</span></p>
+             <p>기간과 병명이 기재된 의사 소견서나 진료확인서를 정확한 연기 날짜와 함께 담당 선생님께 카톡·문자로 보내주세요.</p>`
+      },
+      {
+        id: "refund",
+        short: "환불",
+        title: "중간 환불(종료)",
+        html: `
+          <p><strong>온하이/카드 결제:</strong> <strong>환불수수료 10%</strong>와 당월 진행된 수업료(결석 포함)를 합산해 재결제 후, 기존 결제는 전체 취소됩니다. (결제카드 지참 / 온하이 앱에서 바로 처리 가능)</p>
+          <p><strong>계좌 이체:</strong> <strong>환불수수료 10%</strong>와 진행된 수업료를 제외한 금액을 매달 15일에 일괄 입금해 드립니다. (즉시 환불되지 않는 점 양해 부탁드립니다)</p>
+          <p>수업 당일 신청 시 당일 수업료도 차감되므로 꼭 미리 신청해 주세요. 이벤트 할인 적용 시 정상 수업료 기준으로 환불됩니다.</p>
+        `
+      },
+      {
+        id: "rereg",
+        short: "재등록",
+        title: `재등록 기간 ${reregTag}`,
+        html: isCamp && mode === "page"
+          ? `<p>방학특강 후 정규반으로 이어서 등록하시려면 안내데스크나 담당 선생님께 말씀해 주세요.</p>
+             <p>정규반 기준: 재등록은 <strong>전달 20~25일</strong> 선납이며, 다음 달 반 변경은 전달 20일부터 가능합니다.</p>`
+          : `<p>재등록 기간은 <strong>전달 20~25일</strong> 사이 선납이며, 다음 달 반 변경도 전달 20일부터 가능합니다. (이번 달 반 변경은 언제든 가능)</p>`
+      },
+      {
+        id: "change",
+        short: "반변경",
+        title: "반 변경",
+        html: `<p>당월에 한해 <strong>1회만 가능</strong>하며, 담당 선생님과 연락해 조율해 주세요.</p>`
+      },
+      {
+        id: "shuttle",
+        short: "셔틀·차량",
+        title: "셔틀·차량 안내",
+        html: `
+          <p>모든 아이들의 노선이 시간대에 맞춰 정해져 있어 원하시는 시간과 장소를 모두 맞추기 어려운 점 양해 부탁드립니다. 셔틀 변경은 <strong>하루 전날까지</strong> 알려주셔야 하며, 당일 변경은 어렵습니다.</p>
+          <p>차량 이용 시 <strong>당일 오후 1시 이후</strong> 차량 선생님이 연락드려 정확한 시간과 장소를 안내해 드립니다.</p>
+        `
+      }
+    ];
+  }
+
+  function renderNotices(tocEl, listEl, prefix, mode) {
+    const data = buildNoticeData(mode);
+    tocEl.innerHTML = data.map(item =>
+      `<button type="button" class="toc-btn" data-scroll="${prefix}-${item.id}">${item.short}</button>`
+    ).join("");
+
+    listEl.innerHTML = data.map((item, idx) =>
+      `<article class="notice-item" id="${prefix}-${item.id}">
+        <h3><span class="num">${idx + 1}</span><span>${item.title}</span></h3>
+        ${item.html}
+      </article>`
+    ).join("");
+
+    tocEl.querySelectorAll(".toc-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.dataset.scroll);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  }
+
+  function renderCrumbs() {
+    const row = document.getElementById("crumbRow");
+    const crumbs = [];
+    if (state.classType && state.step > 1) {
+      crumbs.push(`<button type="button" class="crumb-btn" data-go="1">${state.classType} <span>수정</span></button>`);
+    }
+    if (state.regType && state.step > 2) {
+      crumbs.push(`<button type="button" class="crumb-btn" data-go="2">${state.regType} <span>수정</span></button>`);
+    }
+    row.innerHTML = crumbs.join("");
+    row.querySelectorAll(".crumb-btn").forEach(btn => {
+      btn.addEventListener("click", () => goStep(Number(btn.dataset.go)));
+    });
+  }
+
+  function buildSmsBody() {
+    const name = document.getElementById("studentName").value.trim();
+    const sched = document.getElementById("classSchedule").value.trim();
+    const levelCustom = document.getElementById("levelCustom").value.trim();
+    const goalCustom = document.getElementById("goalCustom").value.trim();
+    const extra = document.getElementById("extraNote").value.trim();
+
+    const levelParts = [];
+    if (state.level) levelParts.push(state.level);
+    if (levelCustom) levelParts.push(levelCustom);
+
+    const goalParts = Array.from(state.goals);
+    if (goalCustom) goalParts.push(goalCustom);
+
+    const lines = [
+      `[서브마린 ${state.classType}·${state.regType}] ${name}`,
+      `수업 요일·시간: ${sched}`,
+      `현재 수영 상태: ${levelParts.join(" / ")}`,
+      `원하는 수업 방향: ${goalParts.join(", ")}`,
+      `원하는 진도 속도: ${state.pace}`
+    ];
+    if (extra) lines.push(`전하고 싶은 내용: ${extra}`);
+    lines.push("수업 이용 안내사항 확인: 완료");
+    return lines.join("\n");
+  }
+
+  function buildSmsHref(body) {
+    const encoded = encodeURIComponent(body);
+    const ua = navigator.userAgent || "";
+    const isIOS = /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    return isIOS
+      ? `sms:${COACH_PHONE}&body=${encoded}`
+      : `sms:${COACH_PHONE}?body=${encoded}`;
+  }
+
+  function renderStickyBar() {
+    const bar = document.getElementById("stickyBar");
+    const inner = document.getElementById("stickyInner");
+
+    if (state.step === 3) {
+      bar.classList.add("show");
+      inner.innerHTML = `<button type="button" class="btn btn-primary" id="toNoticeBtn">안내사항 확인하러 가기</button>`;
+      document.getElementById("toNoticeBtn").onclick = () => goStep(4);
+    } else if (state.step === 4) {
+      bar.classList.add("show");
+      inner.innerHTML = `<button type="button" class="btn btn-primary" id="toFormBtn">안내사항을 확인했어요</button>`;
+      document.getElementById("toFormBtn").onclick = () => goStep(5);
+    } else if (state.step === 5) {
+      bar.classList.add("show");
+      inner.innerHTML = `<button type="button" class="btn btn-primary" id="toPreviewBtn">문자 내용 확인하기</button>`;
+      document.getElementById("toPreviewBtn").onclick = validateAndPreview;
+    } else if (state.step === 6) {
+      const body = buildSmsBody();
+      const smsHref = buildSmsHref(body);
+      bar.classList.add("show");
+      inner.innerHTML = `
+        <button type="button" class="btn btn-secondary" id="editBtn">수정</button>
+        <a class="btn btn-primary" id="sendSmsLink" href="${smsHref}" target="_top">기한석 코치에게 문자 보내기</a>
+      `;
+      document.getElementById("editBtn").onclick = () => goStep(5);
+    } else {
+      bar.classList.remove("show");
+      inner.innerHTML = "";
+    }
+  }
+
+  function goStep(n) {
+    state.step = n;
+    document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+    document.getElementById(`step-${n}`).classList.add("active");
+
+    document.getElementById("stepText").textContent = `${n} / 6단계`;
+    document.getElementById("stepLabel").textContent = STEP_LABELS[n];
+    document.getElementById("progressFill").style.width = `${(n / 6) * 100}%`;
+
+    if (n === 2) {
+      document.getElementById("step2Badge").textContent = state.classType;
+    }
+    if (n === 3) {
+      const msg = getCoachMessage();
+      document.getElementById("coachHeading").textContent = `${state.classType} · ${state.regType} 안내`;
+      document.getElementById("coachMsgMain").textContent = msg.main;
+      document.getElementById("coachMsgSub").textContent = msg.sub;
+    }
+    if (n === 4) {
+      renderNotices(
+        document.getElementById("mainToc"),
+        document.getElementById("mainNoticeList"),
+        "main",
+        "page"
+      );
+    }
+    if (n === 6) {
+      document.getElementById("smsPreviewText").textContent = buildSmsBody();
+      const copyBtn = document.getElementById("copySmsBtn");
+      copyBtn.textContent = "문자 내용 전체 선택 · 복사";
+      copyBtn.classList.remove("done");
+    }
+
+    renderCrumbs();
+    renderStickyBar();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function validateAndPreview() {
+    const err = document.getElementById("formError");
+    const name = document.getElementById("studentName").value.trim();
+    const sched = document.getElementById("classSchedule").value.trim();
+    const levelCustom = document.getElementById("levelCustom").value.trim();
+    const goalCustom = document.getElementById("goalCustom").value.trim();
+
+    const missing = [];
+    if (!name) missing.push("학생 이름");
+    if (!sched) missing.push("수업 요일·시간");
+    if (!state.level && !levelCustom) missing.push("현재 수영 상태");
+    if (state.goals.size === 0 && !goalCustom) missing.push("원하는 수업 방향");
+    if (!state.pace) missing.push("원하는 진도 속도");
+
+    if (missing.length > 0) {
+      err.textContent = `아래 필수 항목을 입력하거나 선택해 주세요: ${missing.join(", ")}`;
+      err.classList.add("show");
+      err.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    err.classList.remove("show");
+    goStep(6);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2000);
+  }
+
+  // Step 1 choices — reset regType so stale chips never linger!
+  document.querySelectorAll("[data-class-type]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const next = btn.dataset.classType;
+      if (state.classType && state.classType !== next) {
+        state.regType = "";
+      }
+      state.classType = next;
+      goStep(2);
+    });
+  });
+
+  // Step 2 choices
+  document.querySelectorAll("[data-reg-type]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.regType = btn.dataset.regType;
+      goStep(3);
+    });
+  });
+
+  // Back links
+  document.querySelectorAll("[data-go]").forEach(btn => {
+    btn.addEventListener("click", () => goStep(Number(btn.dataset.go)));
+  });
+
+  // Single-select chip groups
+  document.querySelectorAll("#levelChips .chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const val = btn.dataset.value;
+      const already = state.level === val;
+      state.level = already ? "" : val;
+      document.querySelectorAll("#levelChips .chip").forEach(c => {
+        c.setAttribute("aria-pressed", c.dataset.value === state.level ? "true" : "false");
+      });
+    });
+  });
+
+  document.querySelectorAll("#paceChips .chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const val = btn.dataset.value;
+      const already = state.pace === val;
+      state.pace = already ? "" : val;
+      document.querySelectorAll("#paceChips .chip").forEach(c => {
+        c.setAttribute("aria-pressed", c.dataset.value === state.pace ? "true" : "false");
+      });
+    });
+  });
+
+  // Multi-select chip group
+  document.querySelectorAll("#goalChips .chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const val = btn.dataset.value;
+      if (state.goals.has(val)) {
+        state.goals.delete(val);
+        btn.setAttribute("aria-pressed", "false");
+      } else {
+        state.goals.add(val);
+        btn.setAttribute("aria-pressed", "true");
+      }
+    });
+  });
+
+  // Select & copy SMS text (works in WebView + mobile browsers)
+  document.getElementById("copySmsBtn").addEventListener("click", () => {
+    const previewEl = document.getElementById("smsPreviewText");
+    const text = buildSmsBody();
+    let copied = false;
+
+    const range = document.createRange();
+    range.selectNodeContents(previewEl);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+      copied = document.execCommand("copy");
+    } catch (e) {}
+    document.body.removeChild(ta);
+
+    const btn = document.getElementById("copySmsBtn");
+    if (copied) {
+      btn.textContent = "복사 완료! 문자나 카톡에 붙여 넣어 주세요";
+      btn.classList.add("done");
+      showToast("문자 내용을 복사했어요");
+    } else {
+      sel.removeAllRanges();
+      const r2 = document.createRange();
+      r2.selectNodeContents(previewEl);
+      sel.addRange(r2);
+      btn.textContent = "전체 선택됐어요 — 복사를 눌러 주세요";
+      showToast("위 문자를 눌러 복사해 주세요");
+    }
+  });
+
+  // Modal controls
+  const modal = document.getElementById("guideModal");
+  document.getElementById("openModalBtn").addEventListener("click", () => {
+    renderNotices(
+      document.getElementById("modalToc"),
+      document.getElementById("modalNoticeList"),
+      "modal",
+      "modal"
+    );
+    modal.classList.add("open");
+  });
+  document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("open"));
+  modal.addEventListener("click", e => {
+    if (e.target === modal) modal.classList.remove("open");
+  });
+
+  renderStickyBar();
+})();
+</script>
+</body>
+</html>
