@@ -1256,6 +1256,10 @@
           : "결석 시 보강은 <strong>4회당 1회</strong>만 가능하며 당월 소진을 원칙으로 합니다. (선보강 가능)")
       : "결석 시 보강은 정규반 <strong>4회당 1회</strong>, 방학특강 <strong>5회당 1회</strong>만 가능하며 당월 소진을 원칙으로 합니다. (선보강 가능)";
 
+    const prepLine = (mode === "page" && reg === "신규")
+      ? "수영복, 수경, 개인 수건"
+      : "수영복, 수경, 수모, 개인 수건";
+
     const delayTag = isCamp && mode === "page" ? '<span class="tag-inline">정규반 기준</span>' : '';
     const reregTag = isCamp && mode === "page" ? '<span class="tag-inline">정규반 기준</span>' : '';
 
@@ -1265,7 +1269,8 @@
         short: "준비물",
         title: "준비물",
         html: `
-          <p><strong>준비물:</strong> 수영복, 수경, 개인 수건</p>
+          <p><strong>준비물:</strong> ${prepLine}</p>
+          <p>개인 수건은 일반 수건으로 챙겨 주세요. (스포츠 타월 제외)</p>
           <p>${giftLine}</p>
         `
       },
