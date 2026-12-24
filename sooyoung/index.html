@@ -1,0 +1,72 @@
+
+      showToast("위 문자를 눌러 복사해 주세요");
+    }
+  });
+
+  const modal = document.getElementById("guideModal");
+  document.getElementById("openModalBtn").addEventListener("click", () => {
+    renderNotices(
+      document.getElementById("modalToc"),
+      document.getElementById("modalNoticeList"),
+      "modal",
+      "modal"
+    );
+    modal.classList.add("open");
+  });
+  document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("open"));
+  modal.addEventListener("click", e => {
+    if (e.target === modal) modal.classList.remove("open");
+  });
+
+  function autoGrowTextarea(el) {
+    el.style.height = "auto";
+    if (el.scrollHeight > 0) {
+      el.style.height = el.scrollHeight + "px";
+    }
+  }
+
+  document.querySelectorAll(".auto-grow").forEach(el => {
+    el.addEventListener("input", () => autoGrowTextarea(el));
+    autoGrowTextarea(el);
+  });
+
+  renderStickyBar();
+})();
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
